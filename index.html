@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flash Guide Cards</title>
+<meta name="description" content="Free, open-source flash guide cards for film photographers: enter your flash guide number and film, get a pocket distance card (single or A4 print set, vector PDF). Made by Negativo.">
+<meta property="og:title" content="Flash Guide Cards">
+<meta property="og:description" content="Pocket flash-distance cards for film cameras. Free, open source, prints as a vector PDF. Made by Negativo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://miguelenru.github.io/flash-guide-cards/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tool.css">
+</head>
+<body>
+<div class="fgc">
+<header class="topbar">
+  <a class="made" data-brand href="https://negativo.es/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=flash-guide-cards" target="_blank" rel="noopener"><span data-i18n="madeBy">Made by</span> <b>Negativo</b><span class="dot">·</span>negativo.es</a>
+  <div class="right">
+    <nav class="langs" data-i18n-aria="langAria" aria-label="Language"><a href="?lang=es" hreflang="es">ES</a><a href="?lang=en" hreflang="en">EN</a><a href="?lang=ru" hreflang="ru">RU</a></nav>
+    <a data-repo href="https://github.com/Miguelenru/flash-guide-cards" target="_blank" rel="noopener" data-i18n="viewSource">Source on GitHub</a>
+  </div>
+</header>
+<main class="wrap">
+<h1 data-i18n-html="h1">Flash guide <em>cards</em></h1>
+<p class="intro" data-i18n="intro">Enter the flash guide number, the film and the apertures. You get a pocket card with the flash-to-subject distance at each aperture and power. You can add several and download them together in one A4 PDF. Print it at actual size, cut it out and keep it with the flash.</p>
+
+<div class="grid">
+<div>
+
+  <section class="panel pack-panel">
+    <div class="ph"><b>1</b><h2 data-i18n="secPack">Print set</h2></div>
+    <ul class="pack-list" id="fgc-packList" role="list" data-i18n-aria="packListAria" aria-label="Cards in this document"></ul>
+    <div class="action-row pack-bar">
+      <button class="btn" id="fgc-packAdd" type="button" data-i18n="packAdd">Add card</button>
+      <button class="btn" id="fgc-packDup" type="button" data-i18n="packDup">Duplicate</button>
+      <button class="btn" id="fgc-packExport" type="button" data-i18n="packExport">Export set (JSON)</button>
+      <label class="btn file-btn"><span data-i18n="packImport">Import set</span><input type="file" id="fgc-packImportFile" accept="application/json,.json"></label>
+    </div>
+    <p class="note" data-i18n="packNote">The document packs all these cards at 85 × 54 mm (laminating sleeve 54 × 86), with crop marks. Fronts on one side, the negativo.es logo on the back, mirrored for long-edge duplex. Extra pages are added if they do not fit on one sheet. Print at 100 %.</p>
+  </section>
+  <section class="panel">
+    <div class="ph"><b>2</b><h2 data-i18n="secCard">Card</h2></div>
+    <div class="f2">
+      <label class="field full"><span data-i18n="labelTitle">Title on the card</span><input type="text" id="fgc-title" maxlength="36"></label>
+      <label class="field full"><span data-i18n="labelSize">Size</span><select id="fgc-size">
+        <option value="80x48" data-i18n="size80">For 54 × 86 laminating pouch · 80 × 48</option>
+        <option value="85x54" data-i18n="size85">Credit card · 85 × 54</option>
+        <option value="60x40" data-i18n="size60">Flash tag · 60 × 40</option>
+        <option value="105x74" data-i18n="size105">Pocket · 105 × 74</option>
+        <option value="148x105" data-i18n="size148">Postcard · 148 × 105</option></select></label>
+      <label class="field"><span data-i18n="labelTheme">Colours</span><select id="fgc-theme">
+        <option value="dark" data-i18n="themeDark">Dark · negativo.es</option>
+        <option value="light" data-i18n="themeLight">Light · saves ink</option></select></label>
+      <label class="field full"><span data-i18n="labelBack">Back of the card</span><select id="fgc-backMode">
+        <option value="auto" data-i18n="backAuto">Automatic: rest of the table, or background light</option>
+        <option value="ambient" data-i18n="backAmbient">Background-light table</option>
+        <option value="none" data-i18n="backNone">negativo.es logo</option></select></label>
+      <label class="field full"><span data-i18n="labelSaved">Saved cards</span><select id="fgc-mine"><option value="">—</option></select></label>
+      <div class="field full actions"><span class="actions-label">&nbsp;</span><div class="action-row"><button class="btn" id="fgc-saveP" type="button" data-i18n="btnSave">Save</button><button class="btn" id="fgc-delP" type="button" data-i18n="btnDelete">Delete</button></div></div>
+    </div>
+    <p class="note" data-i18n-html="noteBack">When the table doesn't fit at a readable size, it continues on the back. Otherwise the back shows the <strong>background light</strong>: how bright the scene behind your subject must be to show up in the photo at each shutter speed.</p>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><b>3</b><h2 data-i18n="secFlash">Flash</h2></div>
+    <div class="f3">
+      <label class="field"><span data-i18n="labelGN">Guide number</span><input type="number" id="fgc-gn" min="1" max="200" step="0.5"></label>
+      <label class="field"><span data-i18n="labelGnUnit">Measured in</span><select id="fgc-gnUnit">
+        <option value="m" data-i18n="metres">metres</option>
+        <option value="ft" data-i18n="feet">feet</option></select></label>
+      <label class="field"><span data-i18n="labelGnIso">At ISO</span><input type="number" id="fgc-gnIso" min="6" max="3200"></label>
+    </div>
+    <div class="field" style="margin-top:14px"><span data-i18n="labelPowers">Power levels</span><div class="chips" id="fgc-powers"></div></div>
+    <p class="note" data-i18n="noteGN">Use the full-power guide number from the flash's spec sheet. In-between settings such as 1/2 +0.3 fall between two columns.</p>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><b>4</b><h2 data-i18n="secFilm">Film & camera</h2></div>
+    <div class="f3">
+      <label class="field"><span data-i18n="labelFilmIso">Film ISO</span><input type="number" id="fgc-iso" min="6" max="6400"></label>
+      <label class="field"><span data-i18n="labelOutUnit">Distances in</span><select id="fgc-outUnit">
+        <option value="m" data-i18n="metres">metres</option>
+        <option value="ft" data-i18n="feet">feet</option></select></label>
+      <label class="field"><span data-i18n="labelDmin">Closest focus</span><input type="number" id="fgc-dmin" step="0.05" min="0"></label>
+    </div>
+    <div class="field" style="margin-top:14px"><span data-i18n="labelApertures">Apertures</span><div class="chips" id="fgc-aps"></div><div class="addrow"><input type="number" id="fgc-apAdd" placeholder="f/ 6.3" step="0.1" min="0.7" max="128" data-i18n-aria="apAddAria" aria-label="Add aperture"><button class="chip add" id="fgc-apAddB" type="button" data-i18n="apAdd">+ add</button></div></div>
+    <div class="f2" style="margin-top:14px">
+      <label class="field"><span data-i18n="labelShutter">Shutter</span><select id="fgc-shut">
+        <option value="leaf" data-i18n="shutLeaf">Leaf (in the lens)</option>
+        <option value="fp" data-i18n="shutFp">Focal plane (in the body)</option></select></label>
+      <label class="field" id="fgc-xField"><span data-i18n="labelXsync">Fastest flash speed (X)</span><select id="fgc-xsync"></select></label>
+    </div>
+    <div class="field" id="fgc-spField" style="margin-top:14px"><span data-i18n="labelSpeeds">Shutter speeds for the background-light table</span><div class="chips" id="fgc-sps"></div></div>
+    <p class="note" id="fgc-fpNote" hidden></p>
+    <p class="note" id="fgc-minNote"></p>
+  </section>
+</div>
+
+<div class="stage">
+  <section class="panel">
+    <div class="stagebar">
+      <div class="seg" role="group" data-i18n-aria="sideAria" aria-label="Card side">
+        <button type="button" data-side="front" aria-pressed="true" data-i18n="front">Front</button>
+        <button type="button" data-side="back" aria-pressed="false" data-i18n="back">Back</button>
+      </div>
+      <div class="readout">
+        <div><b id="fgc-roGn">—</b><span data-i18n="roGn">GN at this ISO</span></div>
+        <div><b id="fgc-roReach">—</b><span data-i18n="roReach">reach, widest f/</span></div>
+        <div id="fgc-roFsW"><b id="fgc-roFs">—</b><span data-i18n="roFs">text size</span></div>
+        <div><b id="fgc-roCount">—</b><span data-i18n="roCount">cards per A4</span></div>
+      </div>
+    </div>
+    <div class="bench"><div class="card" id="fgc-card"></div></div>
+    <div class="exp">
+      <button class="btn primary" id="fgc-dlPack" type="button" data-i18n="dlPack">Download PDF · all cards</button>
+      <button class="btn" id="fgc-dlA4" type="button" data-i18n="dlA4">Download PDF · A4 sheet</button>
+      <button class="btn" id="fgc-dlOne" type="button" data-i18n="dlOne">PDF · one card</button>
+      <button class="btn" id="fgc-dlSvg" type="button" data-i18n="dlSvg">SVG · front</button>
+      <button class="btn" id="fgc-dlPrint" type="button" data-i18n="btnPrint">Print / save as PDF (browser)</button>
+    </div>
+    <div class="status" id="fgc-status" aria-live="polite"></div>
+  </section>
+  <section class="panel how">
+    <div class="ph"><h2 data-i18n="secHow">How the card works</h2></div>
+    <p data-i18n-html="how1"><strong>Front.</strong> Find your aperture's row and read across: each number is how far the flash can be from the subject at that power. Distance = guide number × √(film ISO ÷ rated ISO) × √(power) ÷ f-number. Each halving of power cuts the distance by about 30%.</p>
+    <p data-i18n-html="how2"><strong>Closest focus.</strong> Distances shorter than your lens can focus are dropped, and so are rows and columns left empty.</p>
+    <p data-i18n-html="how3"><strong>Shutter speed</strong> doesn't change how much flash reaches the film; it only has to be one the flash syncs with. Leaf shutters sync at every speed. Focal-plane shutters only up to their X speed.</p>
+    <p data-i18n-html="how4"><strong>Background light</strong> (back of the card): the light level, as EV at ISO 100, that would expose the scene correctly without flash. A background brighter than that number shows in the photo; darker goes black. A slower speed brings more of it in.</p>
+    <p data-i18n="how5">Guide numbers are measured indoors, where walls bounce light back. Outdoors at night, open up ⅔ to 1 stop or treat the distance as a maximum.</p>
+  </section>
+</div>
+</div>
+</main>
+<footer class="foot">
+  <span data-i18n="openSource">Free and open source (MIT licence).</span>
+  <a class="made" data-brand href="https://negativo.es/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=flash-guide-cards" target="_blank" rel="noopener"><span data-i18n="madeBy">Made by</span> <b>Negativo</b><span class="dot">·</span>negativo.es</a>
+  <a data-repo href="https://github.com/Miguelenru/flash-guide-cards" target="_blank" rel="noopener" data-i18n="viewSource">Source on GitHub</a>
+</footer>
+</div>
+<script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/tool.js"></script>
+</body>
+</html>

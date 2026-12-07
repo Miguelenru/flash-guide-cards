@@ -1,0 +1,19 @@
+{
+  "name": "flash-guide-cards",
+  "version": "1.0.0",
+  "description": "Pocket flash-distance cards for film photographers. Free, open source, vector PDF. Made by Negativo.",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://miguelenru.github.io/flash-guide-cards/",
+  "repository": { "type": "git", "url": "git+https://github.com/Miguelenru/flash-guide-cards.git" },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --outDir dist --host",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "engines": { "node": ">=18" }
+}
