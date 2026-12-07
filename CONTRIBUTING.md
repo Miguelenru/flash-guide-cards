@@ -9,7 +9,10 @@ npm install
 npm run dev     # http://localhost:5173
 npm test        # unit tests for the maths and the A4 layout
 npm run build   # static copy in dist/
+npm run deploy  # publish dist/ to the gh-pages branch (live demo)
 ```
+
+The live site is **GitHub Pages, deploy from the `gh-pages` branch, folder /** — not a GitHub Actions workflow. `npm run deploy` rebuilds `dist/` and force-pushes that snapshot to `gh-pages`. Do not add a workflow under `.github/workflows/` unless you mean to switch Pages to “GitHub Actions” (that needs a token with the `workflow` scope). A copy of such a workflow is kept only as `docs/github-pages-workflow.yml.example`.
 
 ## Ground rules
 

@@ -1,3 +1,9 @@
+# Optional alternative: deploy with GitHub Actions instead of the gh-pages branch.
+# This file is not used. The live site is published with `npm run deploy`, which
+# pushes dist/ to the gh-pages branch (GitHub Pages: Deploy from a branch, / ).
+# To use Actions instead, copy this file to .github/workflows/pages.yml and switch
+# Pages to "GitHub Actions". That requires a token with the `workflow` scope.
+#
 name: Test and deploy to GitHub Pages
 
 on:

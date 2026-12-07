@@ -10,7 +10,6 @@ Free · open source · no account · no tracking · prints as a razor-sharp vect
 
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-open_the_app-ffce2e?style=for-the-badge&labelColor=110f0d)](https://miguelenru.github.io/flash-guide-cards/)
 
-[![Deploy](https://github.com/Miguelenru/flash-guide-cards/actions/workflows/pages.yml/badge.svg)](https://github.com/Miguelenru/flash-guide-cards/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ffce2e?labelColor=110f0d)](LICENSE)
 ![Vector PDF](https://img.shields.io/badge/PDF-100%25_vector-ffce2e?labelColor=110f0d)
 ![No build step](https://img.shields.io/badge/runtime-vanilla_JS-ffce2e?labelColor=110f0d)
@@ -146,9 +145,17 @@ python3 -m http.server 8000     # then open http://localhost:8000
 **Build a static copy** to put on any host (GitHub Pages, Netlify, your own server):
 
 ```bash
-npm run build        # → dist/
 npm test             # maths + A4 layout unit tests
+npm run build        # → dist/
 ```
+
+The public demo at <https://miguelenru.github.io/flash-guide-cards/> is that `dist/` folder, published on the **`gh-pages`** branch (GitHub Pages set to *Deploy from a branch*, folder `/`). To update it after a change:
+
+```bash
+npm run deploy       # builds dist/ and force-pushes it to gh-pages
+```
+
+(`gh-pages` is only the published snapshot, not source history.) An unused GitHub Actions workflow, if you ever prefer CI, lives in [`docs/github-pages-workflow.yml.example`](docs/github-pages-workflow.yml.example).
 
 ### Project layout
 
@@ -203,6 +210,7 @@ Licensed under the [MIT License](LICENSE). Fonts: Inter, JetBrains Mono and Spac
 - Los obturadores centrales (habituales en **medio formato**: Rolleiflex, Hasselblad, Mamiya C) sincronizan el flash a todas las velocidades; los de plano focal, solo hasta su velocidad X.
 - **Imprimir:** A4, doble cara, **volteo por el borde largo**, escala **100 %** (tamaño real, nunca «ajustar a la página»). Corta por las marcas y plastifica en funda de **54 × 86 mm**.
 - **En local:** `npm install && npm run dev`, o `python3 -m http.server`, o abre `index.html` (en ese caso el PDF sale por «Imprimir → Guardar como PDF»).
+- **Publicar la demo** (rama `gh-pages`): `npm run deploy`.
 - Ejemplo incluido: **Godox iM30 + Kiev 30** con tres películas (ver [`examples/`](examples)).
 
 Hecho por [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards). Licencia MIT.
@@ -217,6 +225,7 @@ Hecho por [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_c
 - Формула: **расстояние = GN × √(ISO плёнки ÷ ISO для GN) × √(мощность) ÷ диафрагма**.
 - **Печать:** A4, двусторонняя, **переворот по длинному краю**, масштаб **100 %**. Ламинируйте в файле для карточек **54 × 86 мм**.
 - **Локально:** `npm install && npm run dev`, либо `python3 -m http.server`, либо откройте `index.html` (тогда PDF через «Печать → Сохранить как PDF»).
+- **Публикация демо** (ветка `gh-pages`): `npm run deploy`.
 - В примерах: **Godox iM30 + Kiev 30** с тремя плёнками ([`examples/`](examples)).
 
 Сделано в [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards). Лицензия MIT.
