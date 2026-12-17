@@ -6,11 +6,11 @@
 
 **Type your flash and your film. Get a pocket card that tells you how far to stand. Print it, cut it, laminate it, stick it in the camera bag.**
 
-Free · open source · no account · no tracking · prints as a razor-sharp vector PDF
+Free for non-commercial use · source-available · no account · no tracking · prints as a razor-sharp vector PDF
 
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-open_the_app-ffce2e?style=for-the-badge&labelColor=110f0d)](https://miguelenru.github.io/flash-guide-cards/)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-ffce2e?labelColor=110f0d)](LICENSE)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC_BY--NC_4.0_(Non--Commercial)-ffce2e?labelColor=110f0d)](LICENSE)
 ![Vector PDF](https://img.shields.io/badge/PDF-100%25_vector-ffce2e?labelColor=110f0d)
 ![No build step](https://img.shields.io/badge/runtime-vanilla_JS-ffce2e?labelColor=110f0d)
 ![Languages](https://img.shields.io/badge/UI-EN_·_ES_·_RU-ffce2e?labelColor=110f0d)
@@ -195,7 +195,7 @@ Bug reports, translations and gear presets are very welcome. See [CONTRIBUTING.m
 
 <a href="https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards"><b>Negativo</b> (negativo.es)</a> is a home for film photography: manuals, guides and tools for analog cameras. This tool started as a feature there and is now free for everybody. If it saves you a roll, come say hi.
 
-Licensed under the [MIT License](LICENSE). Fonts: Inter, JetBrains Mono and Space Grotesk, under the SIL Open Font License 1.1.
+Licensed under [CC BY-NC 4.0](LICENSE) (non-commercial; attribution to Miguel de la Cruz / Negativo required; not for use by for-profit companies). Fonts: Inter, JetBrains Mono and Space Grotesk, under the SIL Open Font License 1.1.
 
 ---
 
@@ -213,7 +213,7 @@ Licensed under the [MIT License](LICENSE). Fonts: Inter, JetBrains Mono and Spac
 - **Publicar la demo** (rama `gh-pages`): `npm run deploy`.
 - Ejemplo incluido: **Godox iM30 + Kiev 30** con tres películas (ver [`examples/`](examples)).
 
-Hecho por [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards). Licencia MIT.
+Hecho por [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards). [CC BY-NC 4.0](LICENSE): uso no comercial, atribución obligatoria a Miguel de la Cruz / Negativo; prohibido el uso por empresas con actividad comercial o con ánimo de lucro.
 
 ## 🇷🇺 По-русски
 
@@ -228,4 +228,4 @@ Hecho por [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_c
 - **Публикация демо** (ветка `gh-pages`): `npm run deploy`.
 - В примерах: **Godox iM30 + Kiev 30** с тремя плёнками ([`examples/`](examples)).
 
-Сделано в [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards). Лицензия MIT.
+Сделано в [Negativo](https://negativo.es/?utm_source=github&utm_medium=oss&utm_campaign=flash-guide-cards). [CC BY-NC 4.0](LICENSE): только некоммерческое использование; обязательная атрибуция Miguel de la Cruz / Negativo; запрещено использование коммерческими организациями и компаниями с целью извлечения прибыли.
