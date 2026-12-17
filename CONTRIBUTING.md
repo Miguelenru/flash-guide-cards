@@ -29,4 +29,4 @@ The live site is **GitHub Pages, deploy from the `gh-pages` branch, folder /** â
 - Gear presets as JSON in `examples/` (flash, camera, films) with the source of the guide number.
 - Bug reports with the exported set (**Export set (JSON)**) and your browser/OS.
 
-By contributing you agree your work is released under the MIT license.
+By contributing you agree your work is released under the same license as this repository: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), including the Commercial Entity Exclusion and attribution requirements in [LICENSE](LICENSE).

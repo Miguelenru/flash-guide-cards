@@ -1,4 +1,4 @@
-/* Flash Guide Cards - pure maths and sheet layout (no DOM). Works in the browser and in Node. MIT. */
+/* Flash Guide Cards - pure maths and sheet layout (no DOM). Works in the browser and in Node. CC BY-NC 4.0. */
 (function (root) {
   "use strict";
   var FT = 3.28084; /* feet per metre */
